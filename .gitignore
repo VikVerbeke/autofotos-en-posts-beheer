@@ -1,0 +1,26 @@
+# Virtuele omgeving
+.venv/
+venv/
+
+# Instellingen en gevoelige gegevens
+.env
+
+# Database (voorbeelddatabase wordt apart ingeleverd)
+*.db
+*.sqlite
+*.sqlite3
+
+# Gegenereerde rapporten
+rapporten/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# IDE-instellingen
+.spyproject/
+.vscode/
+.idea/
+
+# Windows
+desktop.ini
