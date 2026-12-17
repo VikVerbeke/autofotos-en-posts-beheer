@@ -13,7 +13,7 @@ def tekst_naar_datum(tekst):
     try:
         return datetime.strptime(tekst.strip(), DATUM_FORMAAT).date()
     except ValueError:
-        raise ValueError("Ongeldige datum. Gebruik het formaat dd/mm/jjjj, bv. 02/11/2026.")
+        raise ValueError("==> Ongeldige datum. Gebruik het formaat dd/mm/jjjj, bv. 02/11/2026.")
 
 
 def voeg_foto_toe(bestandsnaam, locatie, automodel, datum_tekst,
@@ -26,14 +26,14 @@ def voeg_foto_toe(bestandsnaam, locatie, automodel, datum_tekst,
     beschrijving = beschrijving.strip()
 
     if not bestandsnaam or not locatie or not automodel: # Controle op lege invoer
-        raise ValueError("Bestandsnaam, locatie en automodel zijn verplicht.")
+        raise ValueError("==> Bestandsnaam, locatie en automodel zijn verplicht.")
 
     datum = tekst_naar_datum(datum_tekst)
     if datum > date.today():
-        raise ValueError("De datum kan niet in de toekomst liggen.")
+        raise ValueError("==> De datum kan niet in de toekomst liggen.")
 
     if foto_repository.bestaat_bestandsnaam(bestandsnaam):
-        raise ValueError(f"Er bestaat al een foto met bestandsnaam '{bestandsnaam}'.")
+        raise ValueError(f"==> Er bestaat al een foto met bestandsnaam '{bestandsnaam}'.")
 
     foto = Foto(bestandsnaam, locatie, automodel, datum, beschrijving, watermerk_versie)
     foto.id = foto_repository.voeg_toe(foto)
