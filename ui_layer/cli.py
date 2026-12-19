@@ -3,15 +3,24 @@
 from service_layer import foto_service
 
 
-def vraag_ja_nee(vraag):
+def vraag_ja_nee(vraag, standaard=None):
     # Blijft vragen tot de gebruiker j/ja of n/nee antwoordt. Geeft True of False terug.
+    if standaard is None:
+        keuzes = "j/n"
+    elif standaard:
+        keuzes = "J/n"
+    else:
+        keuzes = "j/N"
+
     while True:
-        antwoord = input(f"{vraag} (j/n): ").strip().lower()
+        antwoord = input(f"{vraag} ({keuzes}): ").strip().lower()
+        if antwoord == "" and standaard is not None:
+            return standaard
         if antwoord in ("j", "ja"):
             return True
         if antwoord in ("n", "nee"):
             return False
-        print("==> Gelieve j of n te antwoorden.")
+        print("Gelieve j of n te antwoorden.")
 
 
 def toon_foto(foto):
@@ -49,7 +58,7 @@ def foto_toevoegen():
         foto = foto_service.voeg_foto_toe(bestandsnaam, locatie, automodel,
                                           datum_tekst, beschrijving, watermerk)
     except ValueError as fout:
-        print(f"Fout: {fout}")
+        print(f"==> Fout: {fout}")
         return
 
     print(f"\n==> Foto toegevoegd met id {foto.id}.")
@@ -74,7 +83,7 @@ def foto_zoeken():
     try:
         fotos = foto_service.zoek_fotos(zoekterm)
     except ValueError as fout:
-        print(f"Fout: {fout}")
+        print(f"==> Fout: {fout}")
         return
 
     if not fotos:
@@ -84,6 +93,37 @@ def foto_zoeken():
     for foto in fotos:
         toon_foto(foto)
     print(f"\n==> {len(fotos)} foto('s) gevonden.")
+
+def foto_wijzigen():
+    print("\n--- Foto wijzigen ---")
+    try:
+        foto = foto_service.haal_foto_op(input("Id van de foto: "))
+    except ValueError as fout:
+        print(f"==> Fout: {fout}")
+        return
+
+    toon_foto(foto)
+    print("\nDruk Enter om de huidige waarde [tussen haakjes] te behouden.")
+
+    huidige_datum = foto.datum_gemaakt.strftime(foto_service.DATUM_FORMAAT)
+    bestandsnaam = input(f"Bestandsnaam [{foto.bestandsnaam}]: ")
+    locatie = input(f"Locatie/event [{foto.locatie}]: ")
+    automodel = input(f"Automodel [{foto.automodel}]: ")
+    datum_tekst = input(f"Datum gemaakt [{huidige_datum}]: ")
+    beschrijving = input(f"Beschrijving [{foto.beschrijving}] (typ - om leeg te maken): ")
+    watermerk = vraag_ja_nee("Bestaat er een watermerkversie?",
+                             standaard=foto.watermerk_versie)
+
+    try:
+        foto_service.wijzig_foto(foto, bestandsnaam, locatie, automodel,
+                                 datum_tekst, beschrijving, watermerk)
+    except ValueError as fout:
+        print(f"==> Fout: {fout}")
+        return
+
+    print("\n==> Foto gewijzigd:")
+    toon_foto(foto)
+
 
 
 # Het menu zelf
@@ -96,6 +136,7 @@ def toon_menu():
     print("1. Foto toevoegen")
     print("2. Alle foto's tonen")
     print("3. Foto zoeken")
+    print("4. Foto wijzigen")
     print("0. Stoppen")
 
 
@@ -110,6 +151,8 @@ def start():
             fotos_tonen()
         elif keuze == "3":
             foto_zoeken()
+        elif keuze == "4":
+            foto_wijzigen()
         elif keuze == "0":
             print("==> Tot ziens!")
             break

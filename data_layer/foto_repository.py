@@ -93,3 +93,36 @@ def zoek(zoekterm):
         return [_rij_naar_foto(rij) for rij in cursor.fetchall()]
     finally:
         connectie.close()
+
+def haal_op_id(foto_id):
+    # Geeft de foto met dit id terug, of None als ze niet bestaat.
+    connectie = maak_connectie()
+    try:
+        cursor = connectie.cursor()
+        cursor.execute(FOTO_SELECT + """
+            WHERE f.id = ?
+            GROUP BY f.id
+        """, (foto_id,))
+        rij = cursor.fetchone()
+        return _rij_naar_foto(rij) if rij else None
+    finally:
+        connectie.close()
+
+
+def wijzig(foto):
+    # Slaat de (gewijzigde) gegevens van een bestaande foto op.
+    connectie = maak_connectie()
+    try:
+        connectie.execute(
+            """
+            UPDATE foto
+            SET bestandsnaam = ?, locatie = ?, automodel = ?, beschrijving = ?,
+                datum_gemaakt = ?, watermerk_versie = ?
+            WHERE id = ?
+            """,
+            (foto.bestandsnaam, foto.locatie, foto.automodel, foto.beschrijving,
+             foto.datum_gemaakt.isoformat(), int(foto.watermerk_versie), foto.id),
+        )
+        connectie.commit()
+    finally:
+        connectie.close()
