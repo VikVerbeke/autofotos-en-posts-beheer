@@ -1,6 +1,7 @@
 # Bestand voor terminalinterface
 
-from service_layer import foto_service
+from service_layer import foto_service, post_service
+
 
 
 def vraag_ja_nee(vraag, standaard=None):
@@ -37,10 +38,15 @@ def toon_foto(foto):
         print(f"    WM:    {wm_naam}")
 
     if foto.is_gepubliceerd():
-        print(f"    Gepubliceerd: ja : ({foto.aantal_posts} post(s))")
+        print(f"    Gepubliceerd: Ja ==> ({foto.aantal_posts} post(s))")
     else:
-        print("    Gepubliceerd: nee")
+        print("    Gepubliceerd: Nee")
 
+def toon_post(post):
+    # Toont 1 post met de foto's die erin zitten.
+    print(post)
+    for foto in post.get_fotos():
+        print(f"    - [{foto.id}] {foto.insta_bestandsnaam()}")
 
 # Acties die een gebruiker kan uitvoeren.
 
@@ -124,7 +130,21 @@ def foto_wijzigen():
     print("\n==> Foto gewijzigd:")
     toon_foto(foto)
 
+def post_toevoegen():
+    print("\n--- Nieuwe post toevoegen ---")
+    datum_tekst = input("Datum gepubliceerd (dd/mm/jjjj): ")
+    likes_tekst = input("Aantal likes (Enter = 0): ")
+    print("Tip: gebruik keuze 2 of 3 in het menu om de id's van je foto's op te zoeken.")
+    foto_ids_tekst = input("Id's van de foto's (bv. 1, 3): ")
 
+    try:
+        post = post_service.voeg_post_toe(datum_tekst, likes_tekst, foto_ids_tekst)
+    except ValueError as fout:
+        print(f"==> Fout: {fout}")
+        return
+
+    print(f"\nPost toegevoegd met id {post.get_id()}:")
+    toon_post(post)
 
 # Het menu zelf
 
@@ -137,6 +157,7 @@ def toon_menu():
     print("2. Alle foto's tonen")
     print("3. Foto zoeken")
     print("4. Foto wijzigen")
+    print("5. Post toevoegen")
     print("0. Stoppen")
 
 
@@ -153,6 +174,8 @@ def start():
             foto_zoeken()
         elif keuze == "4":
             foto_wijzigen()
+        elif keuze == "5":
+            post_toevoegen()
         elif keuze == "0":
             print("==> Tot ziens!")
             break
