@@ -2,8 +2,11 @@
 # Enkel deze laag maakt connectie met de data(base)
 
 import sqlite3
+from datetime import date
 
+from data_layer import foto_repository
 from data_layer.database import maak_connectie
+from domain import Post
 
 
 def voeg_toe(post):
@@ -35,3 +38,23 @@ def voeg_toe(post):
         raise
     finally:
         connectie.close()
+
+def haal_alle_op():
+    # Geeft alle posts terug (nieuwste eerst), elk met hun foto's.
+    connectie = maak_connectie()
+    try:
+        cursor = connectie.cursor()
+        cursor.execute("""
+            SELECT id, datum_gepubliceerd, likes
+            FROM post
+            ORDER BY datum_gepubliceerd DESC, id DESC
+        """)
+        rijen = cursor.fetchall()
+    finally:
+        connectie.close()
+
+    posts = []
+    for post_id, datum_tekst, likes in rijen:
+        fotos = foto_repository.haal_op_post(post_id)
+        posts.append(Post(date.fromisoformat(datum_tekst), likes, fotos, post_id))
+    return posts

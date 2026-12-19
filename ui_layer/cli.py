@@ -145,6 +145,16 @@ def post_toevoegen():
 
     print(f"\nPost toegevoegd met id {post.get_id()}:")
     toon_post(post)
+    
+def posts_tonen():
+    print("\n--- Alle posts ---")
+    posts = post_service.alle_posts()
+    if not posts:
+        print("Er zijn nog geen posts.")
+        return
+    for post in posts:
+        toon_post(post)
+    print(f"\nTotaal: {len(posts)} post(s)")
 
 # Het menu zelf
 
@@ -158,6 +168,7 @@ def toon_menu():
     print("3. Foto zoeken")
     print("4. Foto wijzigen")
     print("5. Post toevoegen")
+    print("6. Alle posts tonen")
     print("0. Stoppen")
 
 
@@ -176,6 +187,8 @@ def start():
             foto_wijzigen()
         elif keuze == "5":
             post_toevoegen()
+        elif keuze == "6":
+            posts_tonen()
         elif keuze == "0":
             print("==> Tot ziens!")
             break

@@ -126,3 +126,17 @@ def wijzig(foto):
         connectie.commit()
     finally:
         connectie.close()
+        
+def haal_op_post(post_id):
+    # Geeft alle foto's terug die in de post met dit id zitten.
+    connectie = maak_connectie()
+    try:
+        cursor = connectie.cursor()
+        cursor.execute(FOTO_SELECT + """
+            WHERE f.id IN (SELECT foto_id FROM foto_in_post WHERE post_id = ?)
+            GROUP BY f.id
+            ORDER BY f.bestandsnaam
+        """, (post_id,))
+        return [_rij_naar_foto(rij) for rij in cursor.fetchall()]
+    finally:
+        connectie.close()

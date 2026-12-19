@@ -48,3 +48,7 @@ def voeg_post_toe(datum_tekst, likes_tekst, foto_ids_tekst):
 
     post.set_id(post_repository.voeg_toe(post))
     return post
+
+def alle_posts():
+    # Geeft alle posts terug, elk met hun foto's.
+    return post_repository.haal_alle_op()
