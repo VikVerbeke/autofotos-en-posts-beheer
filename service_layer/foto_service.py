@@ -42,3 +42,10 @@ def voeg_foto_toe(bestandsnaam, locatie, automodel, datum_tekst,
 
 def alle_fotos():
     return foto_repository.haal_alle_op()
+
+def zoek_fotos(zoekterm):
+    # Lege zoekterm is niet toegestaan.
+    zoekterm = zoekterm.strip()
+    if not zoekterm:
+        raise ValueError("Geef een zoekterm in.")
+    return foto_repository.zoek(zoekterm)

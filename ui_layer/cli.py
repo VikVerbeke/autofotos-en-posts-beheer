@@ -64,9 +64,29 @@ def fotos_tonen():
     for foto in fotos:
         toon_foto(foto)
     print(f"\nTotaal: {len(fotos)} foto('s)")
+    
+def foto_zoeken():
+    print("\n--- Foto zoeken ---")
+    print("Zoekt in bestandsnaam, locatie, automodel en beschrijving.")
+    zoekterm = input("Zoekterm: ")
+    print("")
+
+    try:
+        fotos = foto_service.zoek_fotos(zoekterm)
+    except ValueError as fout:
+        print(f"Fout: {fout}")
+        return
+
+    if not fotos:
+        print(f"==> Geen foto's gevonden voor '{zoekterm.strip()}'.")
+        return
+
+    for foto in fotos:
+        toon_foto(foto)
+    print(f"\n==> {len(fotos)} foto('s) gevonden.")
 
 
-# ---------- Menu ----------
+# Het menu zelf
 
 def toon_menu():
     print("\n" + "=" * 35)
@@ -75,6 +95,7 @@ def toon_menu():
     print("Mogelijkheden:")
     print("1. Foto toevoegen")
     print("2. Alle foto's tonen")
+    print("3. Foto zoeken")
     print("0. Stoppen")
 
 
@@ -87,6 +108,8 @@ def start():
             foto_toevoegen()
         elif keuze == "2":
             fotos_tonen()
+        elif keuze == "3":
+            foto_zoeken()
         elif keuze == "0":
             print("==> Tot ziens!")
             break

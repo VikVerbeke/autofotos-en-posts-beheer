@@ -75,3 +75,21 @@ def haal_alle_op():
         return [_rij_naar_foto(rij) for rij in cursor.fetchall()]
     finally:
         connectie.close()
+        
+def zoek(zoekterm):
+    # Zoekt foto's waarvan bestandsnaam, locatie, automodel of beschrijving de zoekterm bevat.
+    patroon = f"%{zoekterm}%"
+    connectie = maak_connectie()
+    try:
+        cursor = connectie.cursor()
+        cursor.execute(FOTO_SELECT + """
+            WHERE f.bestandsnaam LIKE ?
+               OR f.locatie      LIKE ?
+               OR f.automodel    LIKE ?
+               OR f.beschrijving LIKE ?
+            GROUP BY f.id
+            ORDER BY f.datum_gemaakt DESC, f.bestandsnaam
+        """, (patroon, patroon, patroon, patroon))
+        return [_rij_naar_foto(rij) for rij in cursor.fetchall()]
+    finally:
+        connectie.close()
