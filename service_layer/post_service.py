@@ -79,3 +79,29 @@ def wijzig_likes(post, likes_tekst):
     post_repository.wijzig_likes(post)
     return post
 
+def voeg_foto_toe_aan_post(post, foto_id_tekst):
+    # Voegt een bestaande foto toe aan een bestaande post.
+    foto_id = tekst_naar_id(foto_id_tekst)
+    foto = foto_repository.haal_op_id(foto_id)
+    if foto is None:
+        raise ValueError(f"Er bestaat geen foto met id {foto_id}.")
+    if post.bevat_foto(foto_id):
+        raise ValueError(f"Foto {foto_id} zit al in deze post.")
+    if foto.datum_gemaakt > post.get_datum_gepubliceerd():
+        raise ValueError(f"Foto {foto_id} is gemaakt na de publicatiedatum van de post.")
+
+    post_repository.koppel_foto(post.get_id(), foto_id)
+    post.voeg_foto_toe(foto)
+
+
+def verwijder_foto_uit_post(post, foto_id_tekst):
+    # Haalt een foto uit een post. Een post moet wel minstens één foto houden.
+    foto_id = tekst_naar_id(foto_id_tekst)
+    if not post.bevat_foto(foto_id):
+        raise ValueError(f"Foto {foto_id} zit niet in deze post.")
+    if post.aantal_fotos() == 1:
+        raise ValueError("Een post moet minstens één foto bevatten.")
+
+    post_repository.ontkoppel_foto(post.get_id(), foto_id)
+    post.verwijder_foto(foto_id)
+

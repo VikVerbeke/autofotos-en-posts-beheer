@@ -1,9 +1,5 @@
 """Domeinklasse Foto."""
 
-from dataclasses import dataclass
-from datetime import date
-
-
 @dataclass # Dataklasse aangezien ze vooral data draagt. 
 class Foto:
     INSTA_ACHTERVOEGSEL = " - RAND.jpg"
@@ -33,12 +29,3 @@ class Foto:
     def __str__(self):
         return (f"[{self.id}]: {self.bestandsnaam} | {self.automodel} | "
                 f"{self.locatie} | {self.datum_gemaakt.isoformat()}")
-
-
-if __name__ == "__main__":
-    foto = Foto("CADY_1069-512 TR achterkant", "CADY", "Ferrari 512 TR",
-                date(2026, 11, 2), "achterkant", watermerk_versie=True)
-    print(foto)
-    print(foto.insta_bestandsnaam())
-    print(foto.wm_bestandsnaam())
-    print(foto.is_gepubliceerd())

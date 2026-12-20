@@ -84,3 +84,24 @@ def wijzig_likes(post):
         connectie.commit()
     finally:
         connectie.close()
+
+def koppel_foto(post_id, foto_id): # Om foto's achteraf aan een post toe te voegen
+    # Voegt een foto toe aan een post (nieuwe rij in de koppeltabel).
+    connectie = maak_connectie()
+    try:
+        connectie.execute("INSERT INTO foto_in_post (post_id, foto_id) VALUES (?, ?)",
+                          (post_id, foto_id))
+        connectie.commit()
+    finally:
+        connectie.close()
+
+
+def ontkoppel_foto(post_id, foto_id):
+    # Haalt een foto uit een post. De foto zelf blijft bestaan, enkel de koppeling verdwijnt.
+    connectie = maak_connectie()
+    try:
+        connectie.execute("DELETE FROM foto_in_post WHERE post_id = ? AND foto_id = ?",
+                          (post_id, foto_id))
+        connectie.commit()
+    finally:
+        connectie.close()

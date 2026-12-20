@@ -176,6 +176,38 @@ def likes_bijwerken():
     print("\nPost bijgewerkt:")
     toon_post(post)
 
+def fotos_in_post_beheren():
+    print("\n--- Foto's in een post beheren ---")
+    try:
+        post = post_service.haal_post_op(input("Id van de post: "))
+    except ValueError as fout:
+        print(f"==> Fout: {fout}")
+        return
+
+    # Submenu: blijft terugkomen tot de gebruiker 'h' kiest
+    while True:
+        print()
+        toon_post(post)
+        print("t. Foto toevoegen aan deze post")
+        print("v. Foto verwijderen uit deze post")
+        print("h. Terug naar hoofdmenu")
+        keuze = input("Keuze: ").strip().lower()
+
+        try:
+            if keuze == "t":
+                post_service.voeg_foto_toe_aan_post(post, input("Id van de foto: "))
+                print("==> Foto toegevoegd.")
+            elif keuze == "v":
+                post_service.verwijder_foto_uit_post(post, input("Id van de foto: "))
+                print("==> Foto verwijderd uit de post.")
+            elif keuze == "h":
+                break
+            else:
+                print("==> Ongeldige keuze, probeer opnieuw.")
+        except ValueError as fout:
+            print(f"==> Fout: {fout}")
+
+
 # Het menu zelf
 
 def toon_menu():
@@ -190,6 +222,7 @@ def toon_menu():
     print("5. Post toevoegen")
     print("6. Alle posts tonen")
     print("7. Likes van een post bijwerken")
+    print("8. Foto's in een post beheren")
     print("0. Stoppen")
 
 
@@ -212,6 +245,8 @@ def start():
             posts_tonen()
         elif keuze == "7":
             likes_bijwerken()
+        elif keuze == "8":
+            fotos_in_post_beheren()
         elif keuze == "0":
             print("==> Tot ziens!")
             break

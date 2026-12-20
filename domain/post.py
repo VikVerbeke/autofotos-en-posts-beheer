@@ -1,10 +1,5 @@
 """Domeinklasse Post."""
 
-from datetime import date
-
-from domain.foto import Foto
-
-
 class Post:
     """Een Instagram-post met één of meerdere foto's."""
 
@@ -41,6 +36,20 @@ class Post:
     def voeg_foto_toe(self, foto):
         if foto not in self.__fotos: # Voegt een foto toe aan de post, tenzij ze er al in zit.
             self.__fotos.append(foto)
+    
+    def bevat_foto(self, foto_id):
+    # Geeft True als de foto met dit id in de post zit.
+        for foto in self.__fotos:
+            if foto.id == foto_id:
+                return True
+        return False
+
+    def verwijder_foto(self, foto_id):
+    # Verwijdert de foto met dit id uit de post.
+        for foto in self.__fotos:
+            if foto.id == foto_id:
+                self.__fotos.remove(foto)
+                return
 
     def aantal_fotos(self):
         return len(self.__fotos)
@@ -48,24 +57,3 @@ class Post:
     def __str__(self):
         return (f"[{self.__id}]: Post van {self.__datum_gepubliceerd.isoformat()} | "
                 f"{self.__likes} likes | {self.aantal_fotos()} foto('s)")
-
-
-if __name__ == "__main__":
-    foto1 = Foto("CADY_1069-512 TR achterkant", "CADY", "Ferrari 512 TR",
-                 date(2026, 11, 2))
-    foto2 = Foto("CADY_1070-512 TR voorkant", "CADY", "Ferrari 512 TR",
-                 date(2026, 11, 2))
-
-    post = Post(date(2026, 11, 5), likes=230)
-    post.voeg_foto_toe(foto1)
-    post.voeg_foto_toe(foto2)
-    post.voeg_foto_toe(foto1)          # zit er al in, dus wordt niet dubbel toegevoegd
-    print(post)
-
-    post.set_likes(250)
-    print(post)
-
-    try:
-        post.set_likes(-5)
-    except ValueError as fout:
-        print(f"Fout: {fout}")
