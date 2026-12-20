@@ -52,3 +52,30 @@ def voeg_post_toe(datum_tekst, likes_tekst, foto_ids_tekst):
 def alle_posts():
     # Geeft alle posts terug, elk met hun foto's.
     return post_repository.haal_alle_op()
+
+def tekst_naar_id(tekst):
+    # Zet de ingegeven tekst om naar een id (geheel getal).
+    try:
+        return int(tekst.strip())
+    except ValueError:
+        raise ValueError("Een id moet een geheel getal zijn.")
+
+
+def haal_post_op(id_tekst):
+    # Haalt de post op met het ingegeven id.
+    post_id = tekst_naar_id(id_tekst)
+    post = post_repository.haal_op_id(post_id)
+    if post is None:
+        raise ValueError(f"Er bestaat geen post met id {post_id}.")
+    return post
+
+
+def wijzig_likes(post, likes_tekst):
+    # Past het aantal likes aan. Lege invoer = huidige waarde behouden.
+    if likes_tekst.strip() == "":
+        return post
+    likes = tekst_naar_likes(likes_tekst)
+    post.set_likes(likes)  # de klasse Post weigert negatieve waarden
+    post_repository.wijzig_likes(post)
+    return post
+

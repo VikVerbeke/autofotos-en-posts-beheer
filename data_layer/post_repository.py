@@ -9,6 +9,12 @@ from data_layer.database import maak_connectie
 from domain import Post
 
 
+def _rij_naar_post(rij): # Gelijkaardige functie als bij foto_repository
+    # Zet een rij (id, datum, likes) uit de tabel post om naar een Post-object, met zijn foto's.
+    post_id, datum_tekst, likes = rij
+    fotos = foto_repository.haal_op_post(post_id)
+    return Post(date.fromisoformat(datum_tekst), likes, fotos, post_id)
+
 def voeg_toe(post):
     # Slaat een nieuwe post op, samen met de koppelingen naar haar foto's.
     connectie = maak_connectie()
@@ -53,8 +59,28 @@ def haal_alle_op():
     finally:
         connectie.close()
 
-    posts = []
-    for post_id, datum_tekst, likes in rijen:
-        fotos = foto_repository.haal_op_post(post_id)
-        posts.append(Post(date.fromisoformat(datum_tekst), likes, fotos, post_id))
-    return posts
+    # Connectie is al dicht: elke rij omzetten naar een Post (met zijn foto's)
+    return [_rij_naar_post(rij) for rij in rijen]
+
+def haal_op_id(post_id):
+    # Geeft de post met dit id terug (met zijn foto's), of None als ze niet bestaat.
+    connectie = maak_connectie()
+    try:
+        cursor = connectie.cursor()
+        cursor.execute("SELECT id, datum_gepubliceerd, likes FROM post WHERE id = ?",
+                       (post_id,))
+        rij = cursor.fetchone()
+    finally:
+        connectie.close()
+    return _rij_naar_post(rij) if rij else None
+
+
+def wijzig_likes(post):
+    # Slaat het (nieuwe) aantal likes van een post op.
+    connectie = maak_connectie()
+    try:
+        connectie.execute("UPDATE post SET likes = ? WHERE id = ?",
+                          (post.get_likes(), post.get_id()))
+        connectie.commit()
+    finally:
+        connectie.close()

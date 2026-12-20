@@ -155,6 +155,26 @@ def posts_tonen():
     for post in posts:
         toon_post(post)
     print(f"\nTotaal: {len(posts)} post(s)")
+    
+def likes_bijwerken():
+    print("\n--- Likes bijwerken ---")
+    try:
+        post = post_service.haal_post_op(input("Id van de post: "))
+    except ValueError as fout:
+        print(f"==> Fout: {fout}")
+        return
+
+    toon_post(post)
+    likes_tekst = input(f"Nieuw aantal likes [{post.get_likes()}]: ")
+
+    try:
+        post_service.wijzig_likes(post, likes_tekst)
+    except ValueError as fout:
+        print(f"==> Fout: {fout}")
+        return
+
+    print("\nPost bijgewerkt:")
+    toon_post(post)
 
 # Het menu zelf
 
@@ -169,6 +189,7 @@ def toon_menu():
     print("4. Foto wijzigen")
     print("5. Post toevoegen")
     print("6. Alle posts tonen")
+    print("7. Likes van een post bijwerken")
     print("0. Stoppen")
 
 
@@ -189,6 +210,8 @@ def start():
             post_toevoegen()
         elif keuze == "6":
             posts_tonen()
+        elif keuze == "7":
+            likes_bijwerken()
         elif keuze == "0":
             print("==> Tot ziens!")
             break
