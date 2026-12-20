@@ -1,5 +1,8 @@
 """Domeinklasse Foto."""
 
+from dataclasses import dataclass
+from datetime import date
+
 @dataclass # Dataklasse aangezien ze vooral data draagt. 
 class Foto:
     INSTA_ACHTERVOEGSEL = " - RAND.jpg"

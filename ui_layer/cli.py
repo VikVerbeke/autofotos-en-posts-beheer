@@ -134,7 +134,7 @@ def post_toevoegen():
     print("\n--- Nieuwe post toevoegen ---")
     datum_tekst = input("Datum gepubliceerd (dd/mm/jjjj): ")
     likes_tekst = input("Aantal likes (Enter = 0): ")
-    print("Tip: gebruik keuze 2 of 3 in het menu om de id's van je foto's op te zoeken.")
+    print("Tip: gebruik 'Foto zoeken' of 'Alle foto's tonen' in het menu om de id's van je foto's op te zoeken.")
     foto_ids_tekst = input("Id's van de foto's (bv. 1, 3): ")
 
     try:
@@ -216,13 +216,13 @@ def toon_menu():
     print("=" * 35)
     print("Mogelijkheden:")
     print("1. Foto toevoegen")
-    print("2. Alle foto's tonen")
-    print("3. Foto zoeken")
-    print("4. Foto wijzigen")
+    print("2. Foto zoeken")
+    print("3. Foto wijzigen")
+    print("4. Alle foto's tonen")
     print("5. Post toevoegen")
-    print("6. Alle posts tonen")
-    print("7. Likes van een post bijwerken")
-    print("8. Foto's in een post beheren")
+    print("6. Likes van een post bijwerken")
+    print("7. Foto's in een post beheren")
+    print("8. Alle posts tonen")
     print("0. Stoppen")
 
 
@@ -234,19 +234,19 @@ def start():
         if keuze == "1":
             foto_toevoegen()
         elif keuze == "2":
-            fotos_tonen()
-        elif keuze == "3":
             foto_zoeken()
-        elif keuze == "4":
+        elif keuze == "3":
             foto_wijzigen()
+        elif keuze == "4":
+            fotos_tonen()
         elif keuze == "5":
             post_toevoegen()
         elif keuze == "6":
-            posts_tonen()
-        elif keuze == "7":
             likes_bijwerken()
-        elif keuze == "8":
+        elif keuze == "7":
             fotos_in_post_beheren()
+        elif keuze == "8": 
+            posts_tonen()
         elif keuze == "0":
             print("==> Tot ziens!")
             break
