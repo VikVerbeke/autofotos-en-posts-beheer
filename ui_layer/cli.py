@@ -142,7 +142,7 @@ def post_toevoegen():
     print("\n--- Nieuwe post toevoegen ---")
     datum_tekst = input("Datum gepubliceerd (dd/mm/jjjj): ")
     likes_tekst = input("Aantal likes (Enter = 0): ")
-    print("Tip: gebruik 'Foto zoeken' of 'Alle foto's tonen' in het menu om de id's van je foto's op te zoeken.")
+    print("Tip: gebruik 'Foto zoeken' of 'Alle foto's tonen' in het menu Foto's om de id's van je foto's op te zoeken.")
     foto_ids_tekst = input("Id's van de foto's (bv. 1, 3): ")
 
     try:
@@ -192,13 +192,13 @@ def fotos_in_post_beheren():
         print(f"==> Fout: {fout}")
         return
 
-    # Submenu: blijft terugkomen tot de gebruiker 'h' kiest
+    # Submenu: blijft terugkomen tot de gebruiker 'k' (keuzemenu) kiest
     while True:
         print()
         toon_post(post)
         print("t. Foto toevoegen aan deze post")
         print("v. Foto verwijderen uit deze post")
-        print("h. Terug naar hoofdmenu")
+        print("k. Terug naar keuzemenu")
         keuze = input("Keuze: ").strip().lower()
 
         try:
@@ -208,7 +208,7 @@ def fotos_in_post_beheren():
             elif keuze == "v":
                 post_service.verwijder_foto_uit_post(post, input("Id van de foto: "))
                 print("==> Foto verwijderd uit de post.")
-            elif keuze == "h":
+            elif keuze == "k":
                 break
             else:
                 print("==> Ongeldige keuze, probeer opnieuw.")
@@ -218,48 +218,60 @@ def fotos_in_post_beheren():
 
 # Het menu zelf
 
-def toon_menu():
-    print("\n" + "=" * 35)
-    print("  Autofoto's en posts beheer")
-    print("=" * 35)
-    print("Mogelijkheden:")
-    print("1. Foto toevoegen")
-    print("2. Foto zoeken")
-    print("3. Foto wijzigen")
-    print("4. Alle foto's tonen")
-    print("5. Post toevoegen")
-    print("6. Likes van een post bijwerken")
-    print("7. Foto's in een post beheren")
-    print("8. Alle posts tonen")
-    print("9. Niet-gepubliceerde foto's tonen")
-    print("0. Stoppen")
+def pauze():
+    # Wacht tot de gebruiker op Enter drukt, zodat de uitvoer niet meteen wegscrolt.
+    input("\nDruk op Enter om verder te gaan...")
+
+
+def toon_keuzemenu(titel, opties, terug_tekst, pauze_na_actie):
+    # Algemeen menu: toont de opties, voert de gekozen actie uit en herhaalt tot de gebruiker 0 kiest.
+    while True:
+        print("\n" + "=" * 35)
+        print(f"  {titel}")
+        print("=" * 35)
+        print("Mogelijkheden:")
+        for toets, (omschrijving, _) in opties.items():
+            print(f"{toets}. {omschrijving}")
+        print(f"0. {terug_tekst}")
+
+        keuze = input("Keuze: ").strip()
+        if keuze == "0":
+            return
+        if keuze in opties:
+            _, actie = opties[keuze]
+            actie()  # de functie uit de dictionary uitvoeren
+            if pauze_na_actie:
+                pauze()
+        else:
+            print("==> Ongeldige keuze, probeer opnieuw.")
+
+
+def foto_menu():
+    opties = {
+        "1": ("Foto toevoegen", foto_toevoegen),
+        "2": ("Foto zoeken", foto_zoeken),
+        "3": ("Foto wijzigen", foto_wijzigen),
+        "4": ("Alle foto's tonen", fotos_tonen),
+        "5": ("Niet-gepubliceerde foto's tonen", niet_gepubliceerde_fotos_tonen),
+    }
+    toon_keuzemenu("Foto's", opties, "Terug naar hoofdmenu", pauze_na_actie=True)
+
+
+def post_menu():
+    opties = {
+        "1": ("Post toevoegen", post_toevoegen),
+        "2": ("Likes van een post bijwerken", likes_bijwerken),
+        "3": ("Foto's in een post beheren", fotos_in_post_beheren),
+        "4": ("Alle posts tonen", posts_tonen),
+    }
+    toon_keuzemenu("Posts", opties, "Terug naar hoofdmenu", pauze_na_actie=True)
 
 
 def start():
-    # Hoofdlus van het programma: blijft het menu tonen tot de gebruiker stopt.
-    while True:
-        toon_menu()
-        keuze = input("Keuze: ").strip()
-        if keuze == "1":
-            foto_toevoegen()
-        elif keuze == "2":
-            foto_zoeken()
-        elif keuze == "3":
-            foto_wijzigen()
-        elif keuze == "4":
-            fotos_tonen()
-        elif keuze == "5":
-            post_toevoegen()
-        elif keuze == "6":
-            likes_bijwerken()
-        elif keuze == "7":
-            fotos_in_post_beheren()
-        elif keuze == "8": 
-            posts_tonen()
-        elif keuze == "9":
-            niet_gepubliceerde_fotos_tonen()
-        elif keuze == "0":
-            print("==> Tot ziens!")
-            break
-        else:
-            print("==> Ongeldige keuze, probeer opnieuw.")
+    # Hoofdmenu: elke keuze opent een submenu.
+    opties = {
+        "1": ("Foto's", foto_menu),
+        "2": ("Posts", post_menu),
+    }
+    toon_keuzemenu("Autofoto's en posts beheer", opties, "Stoppen", pauze_na_actie=False)
+    print("==> Tot ziens!")
