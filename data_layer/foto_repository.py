@@ -140,3 +140,17 @@ def haal_op_post(post_id):
         return [_rij_naar_foto(rij) for rij in cursor.fetchall()]
     finally:
         connectie.close()
+        
+def haal_niet_gepubliceerde_op():
+    # Geeft alle foto's terug die in geen enkele post zitten, nieuwste eerst.
+    connectie = maak_connectie()
+    try:
+        cursor = connectie.cursor()
+        cursor.execute(FOTO_SELECT + """
+            GROUP BY f.id
+            HAVING COUNT(fp.post_id) = 0
+            ORDER BY f.datum_gemaakt DESC, f.bestandsnaam
+        """)
+        return [_rij_naar_foto(rij) for rij in cursor.fetchall()]
+    finally:
+        connectie.close()

@@ -3,7 +3,7 @@
 from service_layer import foto_service, post_service
 
 
-
+# Hulpfuncties
 def vraag_ja_nee(vraag, standaard=None):
     # Blijft vragen tot de gebruiker j/ja of n/nee antwoordt. Geeft True of False terug.
     if standaard is None:
@@ -47,9 +47,18 @@ def toon_post(post):
     print(post)
     for foto in post.get_fotos():
         print(f"    - [{foto.id}] {foto.insta_bestandsnaam()}")
+        
+def toon_fotolijst(fotos, melding_als_leeg):
+    # Toont een lijst foto's met het totaal, of een melding als de lijst leeg is.
+    if not fotos:
+        print(melding_als_leeg)
+        return
+    for foto in fotos:
+        toon_foto(foto)
+    print(f"\nTotaal: {len(fotos)} foto('s)")
+
 
 # Acties die een gebruiker kan uitvoeren.
-
 def foto_toevoegen():
     print("\n--- Nieuwe foto toevoegen ---")
     print("Geef de basisnaam in, zonder ' - RAND.jpg' of ' - RAND - WM.jpg'.")
@@ -72,14 +81,13 @@ def foto_toevoegen():
 
 def fotos_tonen():
     print("\n--- Alle foto's ---")
-    fotos = foto_service.alle_fotos()
-    if not fotos:
-        print("Er zijn nog geen foto's.")
-        return
-    for foto in fotos:
-        toon_foto(foto)
-    print(f"\nTotaal: {len(fotos)} foto('s)")
+    toon_fotolijst(foto_service.alle_fotos(), "Er zijn nog geen foto's.")
     
+def niet_gepubliceerde_fotos_tonen():
+    print("\n--- Niet-gepubliceerde foto's ---")
+    toon_fotolijst(foto_service.niet_gepubliceerde_fotos(),
+                   "Alle foto's zijn al gepubliceerd.")
+
 def foto_zoeken():
     print("\n--- Foto zoeken ---")
     print("Zoekt in bestandsnaam, locatie, automodel en beschrijving.")
@@ -223,6 +231,7 @@ def toon_menu():
     print("6. Likes van een post bijwerken")
     print("7. Foto's in een post beheren")
     print("8. Alle posts tonen")
+    print("9. Niet-gepubliceerde foto's tonen")
     print("0. Stoppen")
 
 
@@ -247,6 +256,8 @@ def start():
             fotos_in_post_beheren()
         elif keuze == "8": 
             posts_tonen()
+        elif keuze == "9":
+            niet_gepubliceerde_fotos_tonen()
         elif keuze == "0":
             print("==> Tot ziens!")
             break

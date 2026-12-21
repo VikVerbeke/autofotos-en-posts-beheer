@@ -101,3 +101,7 @@ def wijzig_foto(foto, bestandsnaam, locatie, automodel, datum_tekst,
 
     foto_repository.wijzig(foto)
     return foto
+
+def niet_gepubliceerde_fotos():
+    # Geeft alle foto's terug die nog in geen enkele post zitten.
+    return foto_repository.haal_niet_gepubliceerde_op()
