@@ -198,7 +198,7 @@ def fotos_in_post_beheren():
         toon_post(post)
         print("t. Foto toevoegen aan deze post")
         print("v. Foto verwijderen uit deze post")
-        print("k. Terug naar keuzemenu")
+        print("k. Terug naar keuzemenu Posts")
         keuze = input("Keuze: ").strip().lower()
 
         try:
@@ -223,8 +223,8 @@ def pauze():
     input("\nDruk op Enter om verder te gaan...")
 
 
-def toon_keuzemenu(titel, opties, terug_tekst, pauze_na_actie):
-    # Algemeen menu: toont de opties, voert de gekozen actie uit en herhaalt tot de gebruiker 0 kiest.
+def toon_keuzemenu(titel, opties, terug_toets, terug_tekst, pauze_na_actie):
+    # Algemeen menu: toont de opties, voert de gekozen actie uit
     while True:
         print("\n" + "=" * 35)
         print(f"  {titel}")
@@ -232,10 +232,10 @@ def toon_keuzemenu(titel, opties, terug_tekst, pauze_na_actie):
         print("Mogelijkheden:")
         for toets, (omschrijving, _) in opties.items():
             print(f"{toets}. {omschrijving}")
-        print(f"0. {terug_tekst}")
+        print(f"{terug_toets}. {terug_tekst}")
 
-        keuze = input("Keuze: ").strip()
-        if keuze == "0":
+        keuze = input("Keuze: ").strip().lower()
+        if keuze == terug_toets:
             return
         if keuze in opties:
             _, actie = opties[keuze]
@@ -254,7 +254,7 @@ def foto_menu():
         "4": ("Alle foto's tonen", fotos_tonen),
         "5": ("Niet-gepubliceerde foto's tonen", niet_gepubliceerde_fotos_tonen),
     }
-    toon_keuzemenu("Foto's", opties, "Terug naar hoofdmenu", pauze_na_actie=True)
+    toon_keuzemenu("Foto's", opties, "h", "Terug naar hoofdmenu", pauze_na_actie=True)
 
 
 def post_menu():
@@ -264,7 +264,7 @@ def post_menu():
         "3": ("Foto's in een post beheren", fotos_in_post_beheren),
         "4": ("Alle posts tonen", posts_tonen),
     }
-    toon_keuzemenu("Posts", opties, "Terug naar hoofdmenu", pauze_na_actie=True)
+    toon_keuzemenu("Posts", opties, "h",  "Terug naar hoofdmenu", pauze_na_actie=True)
 
 
 def start():
@@ -273,5 +273,5 @@ def start():
         "1": ("Foto's", foto_menu),
         "2": ("Posts", post_menu),
     }
-    toon_keuzemenu("Autofoto's en posts beheer", opties, "Stoppen", pauze_na_actie=False)
+    toon_keuzemenu("Autofoto's en posts beheer", opties, "0",  "Stoppen", pauze_na_actie=False)
     print("==> Tot ziens!")
