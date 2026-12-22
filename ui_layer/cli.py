@@ -1,6 +1,6 @@
 # Bestand voor terminalinterface
 
-from service_layer import foto_service, post_service
+from service_layer import foto_service, post_service, rapport_service
 
 
 # Hulpfuncties
@@ -215,6 +215,31 @@ def fotos_in_post_beheren():
         except ValueError as fout:
             print(f"==> Fout: {fout}")
 
+def rapport_maken(rapportfunctie):
+    # Voert een rapportfunctie uit de servicelaag uit en toont waar het rapport opgeslagen is.
+    print("\n--- Rapport maken ---")
+    try:
+        pad, aantal = rapportfunctie()
+    except ValueError as fout:
+        print(f"==> Fout: {fout}")
+        return
+    except PermissionError as fout:
+        print(f"==> Geen toestemming om het rapport op te slaan: {fout}")
+        return
+
+    print(f"==> Rapport met {aantal} rij(en) opgeslagen in:")
+    print(f"    {pad}")
+
+def rapport_niet_gepubliceerd_maken():
+    rapport_maken(rapport_service.rapport_niet_gepubliceerde_fotos)
+
+
+def rapport_alle_fotos_maken():
+    rapport_maken(rapport_service.rapport_alle_fotos)
+
+
+def rapport_posts_maken():
+    rapport_maken(rapport_service.rapport_posts)
 
 # Het menu zelf
 
@@ -267,11 +292,21 @@ def post_menu():
     toon_keuzemenu("Posts", opties, "h",  "Terug naar hoofdmenu", pauze_na_actie=True)
 
 
+def rapport_menu():
+    opties = {
+        "1": ("Niet-gepubliceerde foto's (CSV)", rapport_niet_gepubliceerd_maken),
+        "2": ("Alle foto's (CSV)", rapport_alle_fotos_maken),
+        "3": ("Posts (CSV)", rapport_posts_maken),
+    }
+    toon_keuzemenu("Rapporten", opties, "h", "Terug naar hoofdmenu", pauze_na_actie=True)
+
+
 def start():
     # Hoofdmenu: elke keuze opent een submenu.
     opties = {
         "1": ("Foto's", foto_menu),
         "2": ("Posts", post_menu),
+        "3": ("Rapporten", rapport_menu),
     }
     toon_keuzemenu("Autofoto's en posts beheer", opties, "0",  "Stoppen", pauze_na_actie=False)
     print("==> Tot ziens!")
