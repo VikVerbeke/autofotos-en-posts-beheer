@@ -31,5 +31,6 @@ Dit bestand zit logischerwijs niet in mijn repository. U kunt wel een voorbeeld 
 | Instelling | Betekenis | Voorbeeld |
 |------------|-----------|-----------|
 | `DATABASE_PAD` | Locatie van de SQLite-database. Een relatief pad wordt berekend vanaf de projectmap. | `autofotos.db` |
+| `RAPPORT_MAP` | Map waarin de CSV-rapporten worden opgeslagen. Wordt automatisch aangemaakt. | `rapporten` |
 
 # Gebruik

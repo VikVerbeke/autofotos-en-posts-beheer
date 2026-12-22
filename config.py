@@ -12,3 +12,6 @@ env.read_env()  # zoekt het .env-bestand vanaf deze map
 
 # Pad naar de database
 DATABASE_PAD = PROJECT_MAP / env.str("DATABASE_PAD")
+
+# Map waarin de CSV-rapporten worden opgeslagen
+RAPPORT_MAP = PROJECT_MAP / env.str("RAPPORT_MAP")
